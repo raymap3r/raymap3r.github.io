@@ -532,3 +532,28 @@ footer {
     width: 100%; display: block;
     margin-top: -1px; margin-bottom: -1px;
 }
+
+
+/* Reading guide and camera trajectory comparison */
+section[id], h3[id] { scroll-margin-top: 5rem; }
+.quick-links { margin-top: 0.8rem; font-size: 0.95rem; }
+.reader-guide { max-width: 900px; margin: 0 auto; padding: clamp(1rem, 4vw, 2.5rem); }
+.reader-guide h3 { font-size: 1.08rem; margin-bottom: 0.4rem; }
+.reader-guide p { color: var(--text-secondary); line-height: 1.7; }
+.reader-guide p + h3 { margin-top: 1.4rem; }
+.reader-guide p[lang] { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid #dce4e5; }
+.reader-guide a, .figure-caption a, .quick-links a, .venue-line a, .section-desc a { color: #047357; text-decoration: underline; text-underline-offset: 0.18em; }
+.ate-table { max-width: 740px; margin: 0 auto; overflow-x: auto; }
+.ate-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ate-table caption { text-align: center; color: var(--text-secondary); margin-bottom: 0.7rem; }
+.ate-table :is(th, td) { padding: 0.7rem clamp(0.25rem, 1.4vw, 1.2rem); text-align: right; border-bottom: 1px solid #dce4e5; }
+.ate-table th:first-child { text-align: left; }
+.ate-table tbody tr:last-child { color: #065f46; background: #e5f7f1; font-weight: 600; }
+@media (max-width: 540px) {
+    .ate-table table { font-size: 0.82rem; }
+    .hero-tldr { font-size: 1rem; padding: 0; }
+    .quick-links { font-size: 0.86rem; line-height: 1.9; }
+}
+
+.video-single video { height: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { transition: none; transform: none; opacity: 1; } }

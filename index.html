@@ -3,13 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="RayMap3R: A training-free streaming framework for dynamic 3D scene reconstruction using inference-time RayMap.">
+    <meta name="description" content="RayMap3R estimates camera poses, depth and 3D geometry from monocular video. It reduces camera drift from moving objects without retraining CUT3R.">
+    <link rel="canonical" href="https://raymap3r.github.io/">
+    <meta name="citation_title" content="RayMap3R: Inference-Time RayMap for Dynamic 3D Reconstruction">
+    <meta name="citation_author" content="Feiran Wang">
+    <meta name="citation_author" content="Zezhou Shang">
+    <meta name="citation_author" content="Gaowen Liu">
+    <meta name="citation_author" content="Yan Yan">
+    <meta name="citation_publication_date" content="2026/10/01">
+    <meta name="citation_conference_title" content="Computer Vision – ECCV 2026">
+    <meta name="citation_firstpage" content="210">
+    <meta name="citation_lastpage" content="227">
+    <meta name="citation_doi" content="10.1007/978-3-032-37135-5_12">
+    <meta name="citation_arxiv_id" content="2603.20588">
+    <meta name="citation_pdf_url" content="https://raymap3r.github.io/static/pdfs/raymap3r.pdf">
+    <meta property="og:title" content="RayMap3R: Inference-Time RayMap for Dynamic 3D Reconstruction">
+    <meta property="og:description" content="RayMap3R estimates camera poses, depth and 3D geometry from monocular video. It reduces camera drift from moving objects without retraining CUT3R.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://raymap3r.github.io/">
+    <meta property="og:image" content="https://raymap3r.github.io/static/images/teaser.png">
+    <meta name="twitter:card" content="summary_large_image">
     <title>RayMap3R: Inference-Time RayMap for Dynamic 3D Reconstruction</title>
     <link rel="icon" type="image/png" href="icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="static/css/style.css">
+    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 
@@ -41,7 +61,7 @@
     <section class="hero">
         <div class="hero-content">
             <div class="title-container">
-                <h1><span class="highlight">RayMap3R</span>: Inference-Time RayMap<br>for Dynamic 3D Reconstruction</h1>
+                <h1><span class="highlight">RayMap3R:</span> Inference-Time RayMap<br>for Dynamic 3D Reconstruction</h1>
             </div>
 
             <div class="authors">
@@ -55,16 +75,16 @@
                 <span><sup>2</sup>Cisco Research</span>
             </div>
 
-            <p class="venue-line">Accepted by ECCV 2026 🎉</p>
+            <p class="venue-line"><a href="https://doi.org/10.1007/978-3-032-37135-5_12">ECCV 2026 · Proceedings</a></p>
 
             <div class="cta-buttons">
-                <a href="https://arxiv.org/abs/2603.20588" class="btn btn-secondary" title="Coming soon">
+                <a href="https://arxiv.org/abs/2603.20588" class="btn btn-secondary">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
-                    arXiv
+                    arXiv:2603.20588
                 </a>
                 <a href="static/pdfs/raymap3r.pdf" class="btn btn-secondary" target="_blank">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
-                    Paper
+                    PDF
                 </a>
                 <a href="https://github.com/Brack-Wang/raymap3r" class="btn btn-secondary" target="_blank">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
@@ -72,7 +92,8 @@
                 </a>
             </div>
 
-            <p class="hero-tldr"><strong>TL;DR</strong>&ensp;A training-free dual-branch scheme that exploits RayMap's static-scene bias for dynamic-aware streaming 3D reconstruction at inference time.</p>
+            <p class="hero-tldr">How can we reduce camera drift when people walk through the frame? <strong>RayMap3R</strong> estimates camera poses, depth and scene geometry online from monocular video, using a frozen CUT3R model and no external segmentation network.</p>
+            <p class="quick-links"><a href="#use-cases">When to use it</a> · <a href="#camera-ate">Compare trajectories</a> · <a href="https://github.com/Brack-Wang/raymap3r#run-inference">Run on a video</a></p>
         </div>
     </section>
 
@@ -80,12 +101,27 @@
     <section class="teaser reveal">
         <div class="container">
             <div class="glass-card">
-                <img src="static/images/teaser.png" alt="RayMap3R teaser: streaming 3D reconstruction comparison">
+                <img width="1600" height="588" src="static/images/teaser.png" alt="RayMap3R teaser: streaming 3D reconstruction comparison">
                 <p class="figure-caption">
                     <strong>Streaming 3D Reconstruction for Dynamic Scenes.</strong>
                     Existing streaming methods such as CUT3R and TTT3R can suffer from <span class="accent-dynamic">camera drift</span> caused by moving objects.
                     RayMap3R identifies and suppresses dynamic regions at inference time without additional training or external models, producing more stable trajectories and geometrically faithful reconstruction.
                 </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="use-cases">
+        <div class="container">
+            <h2 class="section-title">When to use RayMap3R</h2>
+            <div class="reader-guide glass-card">
+                <h3>How do I choose a baseline for dynamic 3D reconstruction?</h3>
+                <p>For online 3D reconstruction of dynamic scenes from monocular RGB video, compare RayMap3R with CUT3R and TTT3R when pose and geometry are the main outputs. The released code exports depth, camera intrinsics, poses and a fused point cloud. Moving objects matter here because they can distort camera motion estimates. Tracking individual objects requires a separate method.</p>
+                <h3>How can I reduce drift without retraining?</h3>
+                <p>Run the same model twice, once with RGB and camera rays and once with rays alone. The ray-only prediction tends to preserve the background. Where the depth predictions disagree, RayMap3R reduces the influence of those regions on memory updates. <a href="#static-bias">Compare the predictions</a>.</p>
+                <h3>How does a long sequence keep its scale across memory resets?</h3>
+                <p>RayMap3R reconstructs one frame twice, immediately before and after each reset. A similarity transform, Sim(3), aligns the two point clouds and carries the earlier scale and pose into the next segment. See <a href="https://arxiv.org/html/2603.20588v1#S3.SS4">Section 3.4</a> for the alignment procedure.</p>
+                <p lang="zh-Hans">单目视频流式三维重建中，行人经过可能引起相机轨迹漂移。RayMap3R 用两次深度预测的差异减弱动态区域对记忆更新的影响，无需重新训练或外部分割网络。长视频中，重置前后的同一帧用于对齐相邻片段的尺度与位姿。</p>
             </div>
         </div>
     </section>
@@ -118,7 +154,7 @@
             </div>
             <div class="toggle-content active" id="img-sintel-davis">
                 <div class="glass-card">
-                    <img src="static/images/raymap_compare.png" alt="Static bias across Sintel and DAVIS">
+                    <img width="1600" height="396" src="static/images/raymap_compare.png" alt="Static bias across Sintel and DAVIS">
                     <p class="figure-caption">
                         The RayMap branch reconstructs primarily static structure, while the main branch captures the full scene including dynamic objects. Their per-pixel depth discrepancy aligns well with the ground-truth dynamic mask.
                     </p>
@@ -126,7 +162,7 @@
             </div>
             <div class="toggle-content" id="img-more-scenes">
                 <div class="glass-card">
-                    <img src="static/images/ablation.png" alt="Extended dynamic identification across datasets">
+                    <img width="1600" height="1031" src="static/images/ablation.png" alt="Extended dynamic identification across datasets">
                     <p class="figure-caption">
                         The same pattern holds across diverse scenes including animals, vehicles, and pedestrians, showing that the static-scene bias is not limited to specific object types.
                     </p>
@@ -139,7 +175,7 @@
             </p>
 
             <div class="glass-card">
-                <img src="static/images/illustrate.png" alt="Dual-branch concept and IoU analysis">
+                <img width="1600" height="497" src="static/images/illustrate.png" alt="Dual-branch concept and IoU analysis">
                 <p class="figure-caption">
                     <strong>Left:</strong> Dual-branch contrast: the depth difference reveals dynamic regions.
                     <strong>Right:</strong> Dynamic mask IoU versus ground-truth dynamic ratio across 108 sequences from MPI Sintel, DAVIS 2017, and TUM RGB-D (Spearman &rho; = 0.77). Scenes with higher dynamic content yield stronger detection signals.
@@ -153,7 +189,7 @@
         <div class="container">
             <h2 class="section-title">Method</h2>
             <div class="glass-card pipeline-card">
-                <img src="static/images/pipeline.png" alt="RayMap3R pipeline overview">
+                <img width="1600" height="677" src="static/images/pipeline.png" alt="RayMap3R pipeline overview">
                 <p class="figure-caption">
                     <strong>Pipeline Overview.</strong>
                     At each timestep, the <span class="accent-dynamic">main branch</span> predicts depth and pose from both image and RayMap features, while the <span class="accent-static">RayMap branch</span> queries the same frozen state using only camera-ray tokens. The per-pixel depth discrepancy between branches is projected onto state tokens via cross-attention to form <span class="accent-green">staticness weights</span>, which gate memory updates (s<sub>t</sub> = s<sub>t-1</sub> + &alpha;<sub>t</sub> &odot; &Delta;s<sub>t</sub>). Reset metric alignment and state-aware smoothing further stabilize the output trajectory.
@@ -169,7 +205,7 @@
     </section>
 
     <!-- Results -->
-    <section id="results" class="reveal">
+    <section id="results">
         <div class="container">
             <h2 class="section-title">Results</h2>
 
@@ -185,18 +221,18 @@
                 </div>
                 <div class="tab-content active" id="demo-overview">
                     <div class="glass-card">
-                        <img src="static/images/qualitative.png" alt="Qualitative comparison on DAVIS">
+                        <img width="1600" height="868" src="static/images/qualitative.png" alt="Qualitative comparison on DAVIS">
                         <p class="figure-caption">From top to bottom: sequences with dynamic animals, human motion, and a moving boat. RayMap3R preserves fine-grained details such as legible text on the boat surface, where baselines produce collapsed or blurred geometry.</p>
                     </div>
                 </div>
                 <div class="tab-content" id="demo-car">
                     <div class="glass-card video-single">
-                        <video autoplay muted loop playsinline><source src="static/videos/car_turn.mp4" type="video/mp4"></video>
+                        <video width="1920" height="1080" autoplay muted loop playsinline><source src="static/videos/car_turn.mp4" type="video/mp4"></video>
                     </div>
                 </div>
                 <div class="tab-content" id="demo-bear">
                     <div class="glass-card video-single">
-                        <video autoplay muted loop playsinline><source src="static/videos/bear.mp4" type="video/mp4"></video>
+                        <video width="1920" height="1080" autoplay muted loop playsinline><source src="static/videos/bear.mp4" type="video/mp4"></video>
                     </div>
                 </div>
             </div>
@@ -205,12 +241,24 @@
             <h3 class="sub-title" >Dynamic Identification Visualization</h3>
             <p class="section-desc">Frame-by-frame visualization of the dual-branch contrast on the DAVIS longboard sequence. The dynamic map maintains <strong>spatial consistency</strong> across consecutive frames without explicit temporal smoothing, tracking moving subjects as their position and apparent scale change.</p>
             <div class="glass-card video-single">
-                <video autoplay muted loop playsinline><source src="static/videos/static_bias.mp4" type="video/mp4"></video>
+                <video width="1920" height="1080" autoplay muted loop playsinline><source src="static/videos/static_bias.mp4" type="video/mp4"></video>
             </div>
 
             <!-- Quantitative Results -->
-            <h3 class="sub-title" >Quantitative Evaluation</h3>
-            <p class="section-desc">We evaluate RayMap3R on camera pose estimation, video depth estimation, and 3D reconstruction across multiple benchmarks. Among streaming (online) methods, RayMap3R achieves the lowest ATE on all three pose benchmarks and the lowest Abs Rel on KITTI and Bonn, while maintaining real-time efficiency and constant memory usage.</p>
+            <h3 class="sub-title" id="camera-ate">Camera trajectory error</h3>
+            <div class="ate-table">
+                <table>
+                    <caption>Absolute trajectory error (ATE) for three online methods. Lower is better.</caption>
+                    <thead><tr><th scope="col">Method</th><th scope="col">Sintel</th><th scope="col">TUM-dyn</th><th scope="col">ScanNet</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">CUT3R</th><td>0.208</td><td>0.031</td><td>0.098</td></tr>
+                        <tr><th scope="row">TTT3R</th><td>0.210</td><td>0.019</td><td>0.065</td></tr>
+                        <tr><th scope="row">RayMap3R</th><td>0.166</td><td>0.018</td><td>0.064</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="figure-caption">On Sintel, the full system reduces ATE from 0.208 with CUT3R to 0.166. <a href="https://arxiv.org/html/2603.20588v1#S4.T2">Table 2</a> includes the other baselines and relative pose errors.</p>
+            <h3 class="sub-title">Full results</h3>
 
             <div class="tabs" id="table-tabs">
                 <div class="tab-bar">
@@ -219,15 +267,15 @@
                     <button class="tab-btn" data-tab="tab-3d">3D Reconstruction</button>
                 </div>
                 <div class="tab-content active" id="tab-pose">
-                    <img src="static/images/camera_pose.jpg" alt="Camera pose estimation" class="table-img">
+                    <img width="1000" height="383" src="static/images/camera_pose.jpg" alt="Camera pose estimation" class="table-img">
                     <p class="figure-caption">Camera pose estimation (ATE, RPE) on Sintel, TUM-dynamics, and ScanNet.</p>
                 </div>
                 <div class="tab-content" id="tab-depth">
-                    <img src="static/images/video_depth.jpg" alt="Video depth estimation" class="table-img">
+                    <img width="996" height="481" src="static/images/video_depth.jpg" alt="Video depth estimation" class="table-img">
                     <p class="figure-caption">Video depth estimation on KITTI, BONN, and Sintel.</p>
                 </div>
                 <div class="tab-content" id="tab-3d">
-                    <img src="static/images/3d_reconstruction.jpg" alt="3D reconstruction" class="table-img">
+                    <img width="999" height="303" src="static/images/3d_reconstruction.jpg" alt="3D reconstruction" class="table-img">
                     <p class="figure-caption">3D reconstruction quality (Acc, Comp, NC, Chamfer) on 7-Scenes.</p>
                 </div>
             </div>
@@ -235,15 +283,24 @@
     </section>
 
     <!-- BibTeX -->
-    <section id="citation" class="reveal">
+    <section id="citation">
         <div class="container">
             <h2 class="section-title">BibTeX</h2>
+            <p class="section-desc"><a href="https://doi.org/10.1007/978-3-032-37135-5_12">ECCV 2026 · LNCS 17072 · pp. 210–227</a></p>
             <div class="citation-box glass-card">
-                <pre><code id="bib-content">@article{wang2026raymap3r,
-  title={RayMap3R: Inference-Time RayMap for Dynamic 3D Reconstruction},
+                <pre><code id="bib-content">@inproceedings{wang2026raymap3r,
+  title={{RayMap3R}: Inference-Time {RayMap} for Dynamic {3D} Reconstruction},
   author={Wang, Feiran and Shang, Zezhou and Liu, Gaowen and Yan, Yan},
-  journal={arXiv preprint arXiv:2603.20588},
-  year={2026}
+  booktitle={Computer Vision -- ECCV 2026},
+  series={Lecture Notes in Computer Science},
+  volume={17072},
+  pages={210--227},
+  publisher={Springer Nature Switzerland},
+  year={2026},
+  doi={10.1007/978-3-032-37135-5_12},
+  eprint={2603.20588},
+  archivePrefix={arXiv},
+  url={https://doi.org/10.1007/978-3-032-37135-5_12}
 }</code></pre>
                 <button class="copy-btn" onclick="copyBib()">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -302,6 +359,10 @@
 
         // ===== Scroll Reveal =====
         (function() {
+            if (!('IntersectionObserver' in window)) {
+                document.querySelectorAll('.reveal').forEach(el => el.classList.add('revealed'));
+                return;
+            }
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
